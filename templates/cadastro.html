@@ -1,0 +1,162 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
+
+    <title>Vanguarda Digital - Cadastro</title>
+
+</head>
+
+<body>
+
+<main class="pagina-formulario">
+
+<section class="caixa-formulario">
+
+<img
+    src="{{ url_for('static', filename='vgaimg/vanguarda Digital.png') }}"
+    alt="Logo Vanguarda Digital"
+    class="logo">
+
+
+<h1>Crie sua conta</h1>
+
+<p class="subtitulo">
+    Preencha os dados abaixo
+</p>
+
+
+<form action="/cadastro" method="POST">
+
+
+<div class="campo">
+
+<label for="nome">
+    Nome completo
+</label>
+
+<input
+    type="text"
+    id="nome"
+    name="nome"
+    placeholder="Digite seu nome"
+    required>
+
+</div>
+
+
+<div class="campo">
+
+<label for="email">
+    E-mail
+</label>
+
+<input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="Digite seu e-mail"
+    required>
+
+</div>
+
+
+<div class="campo">
+
+<label for="tipo">
+    Tipo de usuário
+</label>
+
+<select
+    id="tipo"
+    name="tipo"
+    required>
+
+    <option value="Aluno">
+        Aluno
+    </option>
+
+    <option value="Professor">
+        Professor
+    </option>
+
+</select>
+
+</div>
+
+
+<div class="campo">
+
+<label for="senha">
+    Senha
+</label>
+
+<input
+    type="password"
+    id="senha"
+    name="senha"
+    placeholder="Digite sua senha"
+    required>
+
+</div>
+
+
+<div class="campo">
+
+<label for="confirmar-senha">
+    Confirmar senha
+</label>
+
+<input
+    type="password"
+    id="confirmar-senha"
+    name="confirmar-senha"
+    placeholder="Confirme sua senha"
+    required>
+
+</div>
+
+
+<button
+    type="submit"
+    class="botao-formulario">
+
+    CADASTRAR
+
+</button>
+
+</form>
+
+
+<p class="texto-link">
+    Já possui uma conta?
+</p>
+
+
+<a href="/login" class="link">
+    Fazer login
+</a>
+
+
+<a href="/" class="voltar">
+    ← Voltar para o início
+</a>
+
+
+</section>
+
+</main>
+
+</body>
+
+</html>
+```

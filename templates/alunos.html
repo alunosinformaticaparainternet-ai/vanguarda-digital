@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vanguarda Digital - Alunos</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='alunos.css') }}">
+
+    <style>
+        /* Mantém o botão integrado ao visual original */
+        button.botao-detalhes {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+        }
+
+        button.botao-detalhes:hover {
+            opacity: 0.8;
+        }
+
+        /* Janela de informações pessoais */
+        .modal-pessoal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-pessoal.ativo {
+            display: flex;
+        }
+
+        .conteudo-pessoal {
+            background: #fff;
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .topo-pessoal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .topo-pessoal h2 {
+            color: #087bd9;
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .fechar-pessoal {
+            border: none;
+            background: #f0f0f0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .subtitulo-pessoal {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .grupo-pessoal {
+            margin-top: 22px;
+        }
+
+        .grupo-pessoal h3 {
+            color: #087bd9;
+            font-size: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e5e5;
+            margin-bottom: 8px;
+        }
+
+        .campo-pessoal {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .campo-pessoal strong {
+            color: #555;
+            font-size: 14px;
+            min-width: 145px;
+        }
+
+        .campo-pessoal span {
+            color: #222;
+            text-align: right;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .aviso-ficticio {
+            margin-top: 20px;
+            padding: 12px;
+            background: #fff8df;
+            color: #795b00;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .botao-fechar-pessoal {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #087bd9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .botao-fechar-pessoal:hover {
+            background: #0563ae;
+        }
+
+        @media (max-width: 480px) {
+            .conteudo-pessoal {
+                padding: 20px;
+            }
+
+            .campo-pessoal {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .campo-pessoal span {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="pagina-alunos">
+
+        <!-- CABEÇALHO -->
+        <header class="topo-alunos">
+
+            <div class="titulo-topo">
+                <h1>Vanguarda Digital</h1>
+                <p>Lista de alunos</p>
+            </div>
+
+    <a href="{{ url_for('painel') }}" class="botao-voltar">← Voltar</a>
+
+        </header>
+
+        <!-- CONTEÚDO -->
+        <section class="conteudo-alunos">
+
+            <!-- CABEÇALHO DA PÁGINA -->
+            <section class="cabecalho-pagina">
+
+                <div>
+                    <p class="texto-pequeno">ÁREA ACADÊMICA</p>
+
+                    <h2>Ver Alunos</h2>
+
+                    <p class="descricao">
+                        Consulte as informações acadêmicas
+                        dos alunos cadastrados.
+                    </p>
+                </div>
+
+                <div class="contador-alunos">
+                    <span>ALUNOS</span>
+                    <strong>6</strong>
+                </div>
+
+            </section>
+
+            <!-- TABELA -->
+            <section class="tabela-container">
+
+                <div class="tabela-topo">
+                    <h3>Alunos cadastrados</h3>
+
+                    <p>
+                        Clique em um aluno para visualizar
+                        seus detalhes.
+                    </p>
+                </div>
+
+                <div class="tabela-scroll">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome do aluno</th>
+                                <th>Série</th>
+                                <th>Curso</th>
+                                <th>Sala</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <!-- ALUNO 1 -->
+                            <tr class="linha-aluno">
+                                <td class="nome-aluno">
+                                    <div class="nome-container">
+                                        <div class="avatar-aluno">J</div>
+                                        <span>João Silva</span>
+                                    </div>
+                                </td>
+
+                                <td>3º Ano</td>
+                                <td>Informática para Internet</td>
+                                <td>Sala 01</td>
+
+                                <td>
+                                    <button type="button"
+                                        class="botao-detalhes"
+                                        data-nome="João Silva"
+                                        data-idade="17 anos"
+                                        data-nascimento="12/03/2009"
+                                        data-cpf="000.000.000-00"
+                                        data-email="joao.silva@example.com"
+                                        data-telefone="(98) 90000-0001"
+                                        data-pai="Roberto Silva"
+                                        data-mae="Fernanda Silva"
+                                        data-endereco="Rua das Flores, 100 - São Luís/MA"
+                                        data-serie="3º Ano"
+                                        data-curso="Informática para Internet"
+                                        data-sala="Sala 01"
+                                        onclick="verInformacoes(this)">
+                                        Ver →
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- ALUNO 2 -->
+                            <tr class="linha-aluno">
+                                <td class="nome-aluno">
+                                    <div class="nome-container">
+                                        <div class="avatar-aluno">A</div>
+                                        <span>Ana Beatriz</span>
+                                    </div>
+                                </td>
+
+                                <td>3º Ano</td>
+                                <td>Informática para Internet</td>
+                                <td>Sala 01</td>
+
+                                <td>
+                                    <button type="button"
+                                        class="botao-detalhes"
+                                        data-nome="Ana Beatriz"
+                                        data-idade="17 anos"
+                                        data-nascimento="22/08/2009"
+                                        data-cpf="000.000.000-00"
+                                        data-email="ana.beatriz@example.com"
+                                        data-telefone="(98) 90000-0002"
+                                        data-pai="Marcos Beatriz"
+                                        data-mae="Patrícia Beatriz"
+                                        data-endereco="Rua do Sol, 205 - São Luís/MA"
+                                        data-serie="3º Ano"
+                                        data-curso="Informática para Internet"
+                                        data-sala="Sala 01"
+                                        onclick="verInformacoes(this)">
+                                        Ver →
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- ALUNO 3 -->
+                            <tr class="linha-aluno">
+                                <td class="nome-aluno">
+                                    <div class="nome-container">
+                                        <div class="avatar-aluno">C</div>
+                                        <span>Carlos Eduardo</span>
+                                    </div>
+                                </td>
+
+                                <td>2º Ano</td>
+                                <td>Informática para Internet</td>
+                                <td>Sala 02</td>
+
+                                <td>
+                                    <button type="button"
+                                        class="botao-detalhes"
+                                        data-nome="Carlos Eduardo"
+                                        data-idade="16 anos"
+                                        data-nascimento="05/05/2010"
+                                        data-cpf="000.000.000-00"
+                                        data-email="carlos.eduardo@example.com"
+                                        data-telefone="(98) 90000-0003"
+                                        data-pai="Antônio Eduardo"
+                                        data-mae="Cláudia Eduardo"
+                                        data-endereco="Avenida Central, 310 - São Luís/MA"
+                                        data-serie="2º Ano"
+                                        data-curso="Informática para Internet"
+                                        data-sala="Sala 02"
+                                        onclick="verInformacoes(this)">
+                                        Ver →
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- ALUNO 4 -->
+                            <tr class="linha-aluno">
+                                <td class="nome-aluno">
+                                    <div class="nome-container">
+                                        <div class="avatar-aluno">M</div>
+                                        <span>Mariana Oliveira</span>
+                                    </div>
+                                </td>
+
+                                <td>2º Ano</td>
+                                <td>Informática para Internet</td>
+                                <td>Sala 02</td>
+
+                                <td>
+                                    <button type="button"
+                                        class="botao-detalhes"
+                                        data-nome="Mariana Oliveira"
+                                        data-idade="16 anos"
+                                        data-nascimento="17/01/2010"
+                                        data-cpf="000.000.000-00"
+                                        data-email="mariana.oliveira@example.com"
+                                        data-telefone="(98) 90000-0004"
+                                        data-pai="Ricardo Oliveira"
+                                        data-mae="Juliana Oliveira"
+                                        data-endereco="Rua das Palmeiras, 420 - São Luís/MA"
+                                        data-serie="2º Ano"
+                                        data-curso="Informática para Internet"
+                                        data-sala="Sala 02"
+                                        onclick="verInformacoes(this)">
+                                        Ver →
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- ALUNO 5 -->
+                            <tr class="linha-aluno">
+                                <td class="nome-aluno">
+                                    <div class="nome-container">
+                                        <div class="avatar-aluno">L</div>
+                                        <span>Lucas Santos</span>
+                                    </div>
+                                </td>
+
+                                <td>1º Ano</td>
+                                <td>Informática para Internet</td>
+                                <td>Sala 03</td>
+
+                                <td>
+                                    <button type="button"
+                                        class="botao-detalhes"
+                                        data-nome="Lucas Santos"
+                                        data-idade="15 anos"
+                                        data-nascimento="03/12/2010"
+                                        data-cpf="000.000.000-00"
+                                        data-email="lucas.santos@example.com"
+                                        data-telefone="(98) 90000-0005"
+                                        data-pai="Felipe Santos"
+                                        data-mae="Amanda Santos"
+                                        data-endereco="Rua Nova, 125 - São Luís/MA"
+                                        data-serie="1º Ano"
+                                        data-curso="Informática para Internet"
+                                        data-sala="Sala 03"
+                                        onclick="verInformacoes(this)">
+                                        Ver →
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- ALUNO 6 -->
+                            <tr class="linha-aluno">
+                                <td class="nome-aluno">
+                                    <div class="nome-container">
+                                        <div class="avatar-aluno">P</div>
+                                        <span>Pedro Henrique</span>
+                                    </div>
+                                </td>
+
+                                <td>1º Ano</td>
+                                <td>Informática para Internet</td>
+                                <td>Sala 03</td>
+
+                                <td>
+                                    <button type="button"
+                                        class="botao-detalhes"
+                                        data-nome="Pedro Henrique"
+                                        data-idade="15 anos"
+                                        data-nascimento="14/02/2011"
+                                        data-cpf="000.000.000-00"
+                                        data-email="pedro.henrique@example.com"
+                                        data-telefone="(98) 90000-0006"
+                                        data-pai="André Henrique"
+                                        data-mae="Camila Henrique"
+                                        data-endereco="Travessa da Paz, 80 - São Luís/MA"
+                                        data-serie="1º Ano"
+                                        data-curso="Informática para Internet"
+                                        data-sala="Sala 03"
+                                        onclick="verInformacoes(this)">
+                                        Ver →
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- JANELA DE INFORMAÇÕES PESSOAIS -->
+    <div class="modal-pessoal"
+         id="modalPessoal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloPessoal"
+         onclick="fecharAoClicarFora(event)">
+
+        <div class="conteudo-pessoal">
+
+            <div class="topo-pessoal">
+                <h2 id="tituloPessoal">Informações pessoais</h2>
+
+                <button type="button"
+                        class="fechar-pessoal"
+                        aria-label="Fechar"
+                        onclick="fecharInformacoes()">
+                    &times;
+                </button>
+            </div>
+
+            <p class="subtitulo-pessoal">
+                Cadastro fictício do aluno selecionado.
+            </p>
+
+            <div class="grupo-pessoal">
+                <h3>Dados pessoais</h3>
+
+                <div class="campo-pessoal">
+                    <strong>Nome completo</strong>
+                    <span id="pNome"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>Idade</strong>
+                    <span id="pIdade"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>Data de nascimento</strong>
+                    <span id="pNascimento"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>CPF fictício</strong>
+                    <span id="pCpf"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>E-mail</strong>
+                    <span id="pEmail"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>Telefone</strong>
+                    <span id="pTelefone"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>Endereço fictício</strong>
+                    <span id="pEndereco"></span>
+                </div>
+            </div>
+
+            <div class="grupo-pessoal">
+                <h3>Dados familiares</h3>
+
+                <div class="campo-pessoal">
+                    <strong>Nome do pai</strong>
+                    <span id="pPai"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>Nome da mãe</strong>
+                    <span id="pMae"></span>
+                </div>
+            </div>
+
+            <div class="grupo-pessoal">
+                <h3>Dados acadêmicos</h3>
+
+                <div class="campo-pessoal">
+                    <strong>Série</strong>
+                    <span id="pSerie"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>Curso</strong>
+                    <span id="pCurso"></span>
+                </div>
+
+                <div class="campo-pessoal">
+                    <strong>Sala</strong>
+                    <span id="pSala"></span>
+                </div>
+            </div>
+
+            <div class="aviso-ficticio">
+                Atenção: todas as informações desta demonstração são
+                fictícias. O CPF está preenchido com um valor de exemplo
+                inválido, e os e-mails usam o domínio reservado example.com.
+                Não utilize estes dados como documentos reais.
+            </div>
+
+            <button type="button"
+                    class="botao-fechar-pessoal"
+                    onclick="fecharInformacoes()">
+                Fechar informações
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        const modalPessoal = document.getElementById("modalPessoal");
+
+        function verInformacoes(botao) {
+            const campos = {
+                pNome: "nome",
+                pIdade: "idade",
+                pNascimento: "nascimento",
+                pCpf: "cpf",
+                pEmail: "email",
+                pTelefone: "telefone",
+                pEndereco: "endereco",
+                pPai: "pai",
+                pMae: "mae",
+                pSerie: "serie",
+                pCurso: "curso",
+                pSala: "sala"
+            };
+
+            for (const [id, atributo] of Object.entries(campos)) {
+                document.getElementById(id).textContent =
+                    botao.dataset[atributo] || "Não informado";
+            }
+
+            modalPessoal.classList.add("ativo");
+            document.body.style.overflow = "hidden";
+        }
+
+        function fecharInformacoes() {
+            modalPessoal.classList.remove("ativo");
+            document.body.style.overflow = "";
+        }
+
+        function fecharAoClicarFora(evento) {
+            if (evento.target === modalPessoal) {
+                fecharInformacoes();
+            }
+        }
+
+        document.addEventListener("keydown", function(evento) {
+            if (evento.key === "Escape") {
+                fecharInformacoes();
+            }
+        });
+    </script>
+
+</body>
+</html>

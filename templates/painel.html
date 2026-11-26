@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vanguarda Digital - Painel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='painel.css') }}">
+</head>
+
+<body>
+
+    <main class="pagina-painel">
+
+        <!-- CABEÇALHO -->
+        <header class="topo-painel">
+
+            <div class="logo-painel">
+                <h1>Vanguarda Digital</h1>
+                <p>Painel principal</p>
+            </div>
+
+            <a href="{{ url_for('sair') }}" class="botao-sair">
+                SAIR
+            </a>
+
+        </header>
+
+        <!-- CONTEÚDO -->
+        <section class="conteudo-painel">
+
+            <!-- BOAS-VINDAS -->
+            <section class="boas-vindas">
+
+                <div>
+                    <p class="texto-pequeno">PAINEL PRINCIPAL</p>
+
+                    <h2>Olá, {{ nome }}!</h2>
+
+                    <p class="mensagem-boas-vindas">
+                        Bem-vindo ao sistema Vanguarda Digital.
+                    </p>
+                </div>
+
+                <span class="tipo-usuario">
+                    {{ tipo }}
+                </span>
+
+            </section>
+
+            <!-- CARDS -->
+            <section class="cards-painel">
+
+                <!-- VER ALUNOS -->
+                <a href="{{ url_for('alunos') }}" class="card-painel">
+
+                    <div class="icone-card">
+                        <span>01</span>
+                    </div>
+
+                    <div class="conteudo-card">
+                        <h3>Ver Alunos</h3>
+
+                        <p>
+                            Consulte alunos, notas e presença.
+                        </p>
+                    </div>
+
+                    <span class="seta-card">→</span>
+
+                </a>
+
+                <!-- HISTÓRICO DE LOGINS -->
+                <a href="{{ url_for('historico_logins') }}" class="card-painel">
+
+                    <div class="icone-card">
+                        <span>02</span>
+                    </div>
+
+                    <div class="conteudo-card">
+                        <h3>Histórico de Logins</h3>
+
+                        <p>
+                            Consulte os acessos registrados no sistema.
+                        </p>
+                    </div>
+
+                    <span class="seta-card">→</span>
+
+                </a>
+
+                <!-- ÁREA DO PROFESSOR -->
+                {% if tipo == "Professor" %}
+
+                <a href="{{ url_for('professor') }}"
+                   class="card-painel destaque">
+
+                    <div class="icone-card">
+                        <span>03</span>
+                    </div>
+
+                    <div class="conteudo-card">
+                        <h3>Área do Professor</h3>
+
+                        <p>
+                            Edite notas, lance frequência e consulte
+                            a situação acadêmica dos alunos.
+                        </p>
+                    </div>
+                    
+                <span class="seta-card">→</span>
+                </a>
+
+                {% else %}
+
+                <!-- ÁREA DO ALUNO -->
+                <div class="card-painel">
+
+                    <div class="icone-card">
+                        <span>03</span>
+                    </div>
+
+                    <div class="conteudo-card">
+                        <h3>Área do Aluno</h3>
+
+                        <p>
+                            Você possui acesso para consultar
+                            suas informações escolares.
+                        </p>
+                    </div>
+
+                    <span class="status-card">
+                        ALUNO
+                    </span>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+            <!-- DADOS DA CONTA -->
+            <section class="dados-conta">
+
+                <div class="titulo-dados">
+                    <p>MINHA CONTA</p>
+                    <h3>Dados da conta</h3>
+                </div>
+
+                <div class="dados-grid">
+
+                    <div class="dado">
+                        <span>Nome</span>
+                        <strong>{{ nome }}</strong>
+                    </div>
+
+                    <div class="dado">
+                        <span>E-mail</span>
+                        <strong>{{ email }}</strong>
+                    </div>
+
+                    <div class="dado">
+                        <span>Tipo de usuário</span>
+                        <strong>{{ tipo }}</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

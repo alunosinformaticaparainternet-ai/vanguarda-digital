@@ -1,0 +1,207 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Editar - {{ aluno.nome }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
+
+</head>
+
+<body>
+
+<div class="sistema">
+
+    <header class="topo">
+
+        <div>
+
+            <h1>Vanguarda Digital</h1>
+
+            <p>Painel do professor</p>
+
+        </div>
+
+        <a
+            href="/aluno/{{ aluno.id }}"
+            class="botao-voltar">
+
+            ← Voltar
+
+        </a>
+
+    </header>
+
+
+    <main class="conteudo">
+
+        <section class="titulo-aluno">
+
+            <h2>Editar aluno</h2>
+
+            <p>
+                {{ aluno.nome }}
+            </p>
+
+        </section>
+
+
+        <form
+            action="/aluno/{{ aluno.id }}/editar"
+            method="POST"
+            class="form-edicao">
+
+
+            <h3>Notas</h3>
+
+
+            <div class="grade-form">
+
+
+                <div class="campo">
+
+                    <label>Português</label>
+
+                    <input
+                        type="number"
+                        name="portugues"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value="{{ notas.portugues }}"
+                        required>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>Matemática</label>
+
+                    <input
+                        type="number"
+                        name="matematica"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value="{{ notas.matematica }}"
+                        required>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>Física</label>
+
+                    <input
+                        type="number"
+                        name="fisica"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value="{{ notas.fisica }}"
+                        required>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>Química</label>
+
+                    <input
+                        type="number"
+                        name="quimica"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value="{{ notas.quimica }}"
+                        required>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>Espanhol</label>
+
+                    <input
+                        type="number"
+                        name="espanhol"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value="{{ notas.espanhol }}"
+                        required>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>Inglês</label>
+
+                    <input
+                        type="number"
+                        name="ingles"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        value="{{ notas.ingles }}"
+                        required>
+
+                </div>
+
+
+            </div>
+
+
+            <h3>Presença</h3>
+
+
+            <div class="campo">
+
+                <label>
+                    Porcentagem de presença
+                </label>
+
+                <input
+                    type="number"
+                    name="porcentagem"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value="{{ presenca.porcentagem }}"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="botao-formulario">
+
+                SALVAR ALTERAÇÕES
+
+            </button>
+
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
+```

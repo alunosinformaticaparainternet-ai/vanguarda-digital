@@ -1,0 +1,89 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Presença - {{ aluno.nome }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
+
+</head>
+
+<body>
+
+<div class="sistema">
+
+    <header class="topo">
+
+        <div>
+
+            <h1>Vanguarda Digital</h1>
+
+            <p>Presença do aluno</p>
+
+        </div>
+
+        <a
+            href="/aluno/{{ aluno.id }}"
+            class="botao-voltar">
+
+            ← Voltar
+
+        </a>
+
+    </header>
+
+
+    <main class="conteudo">
+
+        <section class="titulo-aluno">
+
+            <h2>{{ aluno.nome }}</h2>
+
+            <p>
+                {{ aluno.serie }} |
+                {{ aluno.curso }} |
+                Sala {{ aluno.sala }}
+            </p>
+
+        </section>
+
+
+        <section class="presenca-card">
+
+            <span class="icone-presenca">
+                ✓
+            </span>
+
+            <h2>
+                {{ presenca.porcentagem }}%
+            </h2>
+
+            <p>
+                Porcentagem de presença
+            </p>
+
+        </section>
+
+
+        <div class="informacao">
+
+            A presença é somente para consulta nesta página.
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
+```

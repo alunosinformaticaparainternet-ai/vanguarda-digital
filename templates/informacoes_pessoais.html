@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informações Pessoais - Vanguarda Digital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='alunos.css') }}">
+
+    <style>
+        .informacoes-pessoais {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .informacoes-pessoais h2 {
+            color: #087bd9;
+            margin-bottom: 10px;
+        }
+
+        .campo {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .campo strong {
+            display: block;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .campo span {
+            color: #222;
+        }
+
+        .botao-voltar-pessoal {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #087bd9;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .botao-voltar-pessoal:hover {
+            background: #0563ae;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="informacoes-pessoais">
+
+        <h2>Informações pessoais</h2>
+        <p>Dados do aluno selecionado.</p>
+
+        <div class="campo">
+            <strong>Nome completo</strong>
+            <span>{{ aluno.nome }}</span>
+        </div>
+
+        <div class="campo">
+            <strong>Série</strong>
+            <span>{{ aluno.serie }}</span>
+        </div>
+
+        <div class="campo">
+            <strong>Curso</strong>
+            <span>{{ aluno.curso }}</span>
+        </div>
+
+        <div class="campo">
+            <strong>Sala</strong>
+            <span>{{ aluno.sala }}</span>
+        </div>
+
+        <a href="{{ url_for('alunos') }}"
+           class="botao-voltar-pessoal">
+            ← Voltar para alunos
+        </a>
+
+    </main>
+
+</body>
+</html> 

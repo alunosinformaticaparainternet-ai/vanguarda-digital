@@ -1,0 +1,127 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Notas - {{ aluno.nome }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
+
+</head>
+
+<body>
+
+<div class="sistema">
+
+    <header class="topo">
+
+        <div>
+
+            <h1>Vanguarda Digital</h1>
+
+            <p>Notas do aluno</p>
+
+        </div>
+
+        <a
+            href="/aluno/{{ aluno.id }}"
+            class="botao-voltar">
+
+            ← Voltar
+
+        </a>
+
+    </header>
+
+
+    <main class="conteudo">
+
+        <section class="titulo-aluno">
+
+            <h2>{{ aluno.nome }}</h2>
+
+            <p>
+                {{ aluno.serie }} |
+                {{ aluno.curso }} |
+                Sala {{ aluno.sala }}
+            </p>
+
+        </section>
+
+
+        <section class="tabela-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Disciplina</th>
+                        <th>Nota</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+                        <td>Português</td>
+                        <td>{{ notas.portugues }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Matemática</td>
+                        <td>{{ notas.matematica }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Física</td>
+                        <td>{{ notas.fisica }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Química</td>
+                        <td>{{ notas.quimica }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Espanhol</td>
+                        <td>{{ notas.espanhol }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Inglês</td>
+                        <td>{{ notas.ingles }}</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <div class="informacao">
+
+            As notas são apenas para consulta nesta página.
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
+```

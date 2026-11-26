@@ -1,0 +1,138 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ aluno.nome }} - Vanguarda Digital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
+
+</head>
+
+<body>
+
+<div class="sistema">
+
+    <header class="topo">
+
+        <div>
+
+            <h1>Vanguarda Digital</h1>
+
+            <p>Informações do aluno</p>
+
+        </div>
+
+        <a href="/alunos" class="botao-voltar">
+            ← Voltar
+        </a>
+
+    </header>
+
+
+    <main class="conteudo">
+
+        <section class="perfil-aluno">
+
+            <div class="avatar">
+                {{ aluno.nome[0] }}
+            </div>
+
+            <div>
+
+                <h2>{{ aluno.nome }}</h2>
+
+                <p>
+                    {{ aluno.serie }} •
+                    {{ aluno.curso }} •
+                    Sala {{ aluno.sala }}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="opcoes-aluno">
+
+            <a
+                href="/aluno/{{ aluno.id }}/notas"
+                class="card-opcao">
+
+                <span class="icone">📚</span>
+
+                <strong>Ver notas</strong>
+
+                <small>
+                    Consulte as notas do aluno.
+                </small>
+
+            </a>
+
+
+            <a
+                href="/aluno/{{ aluno.id }}/presenca"
+                class="card-opcao">
+
+                <span class="icone">✓</span>
+
+                <strong>Ver presença</strong>
+
+                <small>
+                    Consulte a porcentagem de presença.
+                </small>
+
+            </a>
+
+
+            {% if tipo == "Professor" %}
+
+            <a
+                href="/aluno/{{ aluno.id }}/editar"
+                class="card-opcao professor">
+
+                <span class="icone">✎</span>
+
+                <strong>Editar notas e presença</strong>
+
+                <small>
+                    Área exclusiva para professores.
+                </small>
+
+            </a>
+
+            {% endif %}
+
+        </section>
+
+
+        {% if tipo != "Professor" %}
+
+        <div class="aviso">
+
+            <strong>Área de consulta</strong>
+
+            <p>
+                Você possui acesso somente para visualizar
+                notas e presença.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
+```

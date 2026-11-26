@@ -1,1 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
 
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS CORRETO PARA O FLASK -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
+
+    <title>Vanguarda Digital</title>
+</head>
+
+<body>
+
+    <main class="pagina-inicial">
+
+        <section class="caixa-inicial">
+
+            <img src="{{ url_for('static', filename='vgaimg/vanguarda Digital.png') }}"
+                 alt="Logo Vanguarda Digital"
+                 class="logo">
+
+            <h1>Bem-vindo</h1>
+
+            <p class="subtitulo">
+                Faça seu cadastro ou entre na sua conta
+            </p>
+
+            <div class="botoes">
+
+                <a href="{{ url_for('cadastro') }}"
+                   class="botao botao-cadastro">
+                    CADASTRE-SE
+                </a>
+
+                <a href="{{ url_for('login') }}"
+                   class="botao botao-login">
+                    LOGIN
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

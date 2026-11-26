@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vanguarda Digital - Histórico de Logins</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='historico.css') }}">
+
+</head>
+
+<body>
+
+    <main class="pagina-historico">
+
+        <!-- CABEÇALHO -->
+        <header class="topo-historico">
+
+            <div class="titulo-topo">
+
+                <h1>
+                    Vanguarda Digital
+                </h1>
+
+                <p>
+                    Histórico de acessos
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('painel') }}"
+               class="botao-voltar">
+                VOLTAR
+            </a>
+
+        </header>
+
+
+        <!-- CONTEÚDO -->
+        <section class="conteudo-historico">
+
+            <div class="cabecalho-pagina">
+
+                <div>
+
+                    <p class="texto-pequeno">
+                        SEGURANÇA DO SISTEMA
+                    </p>
+
+                    <h2>
+                        Histórico de Logins
+                    </h2>
+
+                    <p class="descricao">
+                        Consulte os acessos registrados no sistema
+                        Vanguarda Digital.
+                    </p>
+
+                </div>
+
+                <div class="contador">
+
+                    <span>
+                        REGISTROS
+                    </span>
+
+                    <strong>
+                        {{ logins|length }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABELA -->
+            <section class="tabela-container">
+
+                <div class="tabela-topo">
+
+                    <h3>
+                        Acessos registrados
+                    </h3>
+
+                </div>
+
+
+                {% if logins %}
+
+                <div class="tabela-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>E-mail</th>
+
+                                <th>Data e hora</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for login in logins %}
+
+                            <tr>
+
+                                <td class="id-login">
+                                    #{{ login.id }}
+                                </td>
+
+                                <td class="email-login">
+                                    {{ login.email }}
+                                </td>
+
+                                <td class="data-login">
+                                    {{ login.data_login }}
+                                </td>
+
+                                <td>
+
+                                    {% if login.status == 'Sucesso' %}
+
+                                    <span class="status sucesso">
+                                        Sucesso
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="status falhou">
+                                        Falhou
+                                    </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% else %}
+
+                <!-- SEM REGISTROS -->
+
+                <div class="sem-registros">
+
+                    <div class="icone-vazio">
+                        00
+                    </div>
+
+                    <h3>
+                        Nenhum login registrado
+                    </h3>
+
+                    <p>
+                        Ainda não existem acessos registrados
+                        no sistema.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
