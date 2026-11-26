@@ -1,0 +1,459 @@
+
+/* ================================
+   VANGUARDA DIGITAL
+   HISTÓRICO DE LOGINS
+   ================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #f4f6fb;
+
+    color: #222;
+
+    min-height: 100vh;
+}
+
+
+/* ================================
+   PÁGINA
+   ================================ */
+
+.pagina-historico {
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+/* ================================
+   TOPO
+   ================================ */
+
+.topo-historico {
+    width: 100%;
+
+    min-height: 90px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    padding: 20px 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.titulo-topo h1 {
+    font-size: 25px;
+
+    color: #111;
+
+    font-weight: 700;
+}
+
+.titulo-topo p {
+    margin-top: 5px;
+
+    font-size: 14px;
+
+    color: #777;
+}
+
+
+/* ================================
+   BOTÃO VOLTAR
+   ================================ */
+
+.botao-voltar {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    background: #7000ff;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.botao-voltar:hover {
+    background: #5700c9;
+
+    transform: translateY(-2px);
+}
+
+
+/* ================================
+   CONTEÚDO
+   ================================ */
+
+.conteudo-historico {
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    padding: 45px 30px 60px;
+}
+
+
+/* ================================
+   CABEÇALHO DA PÁGINA
+   ================================ */
+
+.cabecalho-pagina {
+    background: #ffffff;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 16px;
+
+    padding: 30px 35px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.texto-pequeno {
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    color: #7000ff;
+
+    margin-bottom: 8px;
+}
+
+.cabecalho-pagina h2 {
+    font-size: 30px;
+
+    color: #161616;
+
+    margin-bottom: 8px;
+}
+
+.descricao {
+    font-size: 15px;
+
+    color: #777;
+}
+
+
+/* ================================
+   CONTADOR
+   ================================ */
+
+.contador {
+    min-width: 110px;
+
+    padding: 15px;
+
+    background: #f4edff;
+
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.contador span {
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    color: #7000ff;
+
+    margin-bottom: 5px;
+}
+
+.contador strong {
+    display: block;
+
+    font-size: 26px;
+
+    color: #7000ff;
+}
+
+
+/* ================================
+   TABELA
+   ================================ */
+
+.tabela-container {
+    background: #ffffff;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.tabela-topo {
+    padding: 25px 30px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.tabela-topo h3 {
+    font-size: 18px;
+
+    color: #222;
+}
+
+
+/* ================================
+   SCROLL DA TABELA
+   ================================ */
+
+.tabela-scroll {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+/* ================================
+   TABLE
+   ================================ */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 700px;
+}
+
+thead {
+    background: #7000ff;
+}
+
+th {
+    padding: 17px 20px;
+
+    text-align: left;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 14px;
+
+    color: #555;
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #faf7ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ================================
+   DADOS
+   ================================ */
+
+.id-login {
+    color: #7000ff;
+
+    font-weight: bold;
+}
+
+.email-login {
+    color: #222;
+
+    font-weight: 500;
+}
+
+.data-login {
+    color: #666;
+}
+
+
+/* ================================
+   STATUS
+   ================================ */
+
+.status {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 80px;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+.sucesso {
+    background: #e7faef;
+
+    color: #168642;
+}
+
+.falhou {
+    background: #ffe9e9;
+
+    color: #d52f2f;
+}
+
+
+/* ================================
+   SEM REGISTROS
+   ================================ */
+
+.sem-registros {
+    text-align: center;
+
+    padding: 70px 30px;
+}
+
+.icone-vazio {
+    width: 55px;
+
+    height: 55px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 12px;
+
+    background: #f0e6ff;
+
+    color: #7000ff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.sem-registros h3 {
+    font-size: 19px;
+
+    color: #222;
+
+    margin-bottom: 8px;
+}
+
+.sem-registros p {
+    font-size: 14px;
+
+    color: #777;
+}
+
+
+/* ================================
+   RESPONSIVIDADE
+   ================================ */
+
+@media (max-width: 700px) {
+
+    .topo-historico {
+        padding: 18px 20px;
+    }
+
+    .titulo-topo h1 {
+        font-size: 20px;
+    }
+
+    .titulo-topo p {
+        font-size: 12px;
+    }
+
+    .botao-voltar {
+        padding: 10px 15px;
+
+        font-size: 11px;
+    }
+
+    .conteudo-historico {
+        padding: 25px 15px 40px;
+    }
+
+    .cabecalho-pagina {
+        padding: 25px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .cabecalho-pagina h2 {
+        font-size: 25px;
+    }
+
+    .contador {
+        width: 100%;
+    }
+
+    .tabela-topo {
+        padding: 20px;
+    }
+
+}

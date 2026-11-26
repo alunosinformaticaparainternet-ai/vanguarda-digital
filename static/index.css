@@ -1,0 +1,997 @@
+/* =====================================================
+   CONFIGURAÇÕES GERAIS
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+
+/* =====================================================
+   PÁGINA INICIAL
+===================================================== */
+
+.pagina-inicial {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07000f,
+            #150025,
+            #28004d
+        );
+}
+
+
+/* Caixa da página inicial */
+
+.caixa-inicial {
+    width: 420px;
+    padding: 45px 40px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 30px rgba(145, 0, 255, 0.30);
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+    width: 190px;
+    max-width: 80%;
+
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   TÍTULOS
+===================================================== */
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #d0d0d0;
+    font-size: 15px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   BOTÕES DA PÁGINA INICIAL
+===================================================== */
+
+.botoes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+.botao {
+    display: block;
+
+    width: 100%;
+
+    padding: 14px 20px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+/* Botão cadastro */
+
+.botao-cadastro {
+    background: linear-gradient(
+        90deg,
+        #7200ff,
+        #a900ff
+    );
+
+    color: white;
+}
+
+
+/* Botão login */
+
+.botao-login {
+    background: transparent;
+
+    border: 2px solid #a900ff;
+
+    color: white;
+}
+
+
+/* Efeito ao passar o mouse */
+
+.botao:hover {
+    transform: scale(1.03);
+
+    box-shadow:
+        0 0 18px rgba(169, 0, 255, 0.5);
+}
+
+
+/* =====================================================
+   PÁGINAS DE LOGIN E CADASTRO
+===================================================== */
+
+.pagina-formulario {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07000f,
+            #150025,
+            #28004d
+        );
+}
+
+
+/* Caixa do formulário */
+
+.caixa-formulario {
+    width: 420px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 30px rgba(145, 0, 255, 0.30);
+}
+
+
+/* =====================================================
+   CAMPOS
+===================================================== */
+
+.campo {
+    width: 100%;
+
+    text-align: left;
+
+    margin-bottom: 18px;
+}
+
+
+.campo label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+
+    color: white;
+}
+
+
+.campo input {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #222;
+
+    font-size: 15px;
+}
+
+
+.campo input:focus {
+    box-shadow:
+        0 0 0 2px #a900ff;
+}
+
+
+/* =====================================================
+   BOTÃO DO FORMULÁRIO
+===================================================== */
+
+.botao-formulario {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7200ff,
+            #a900ff
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.botao-formulario:hover {
+    transform: scale(1.03);
+
+    box-shadow:
+        0 0 18px rgba(169, 0, 255, 0.6);
+}
+
+
+/* =====================================================
+   LINKS
+===================================================== */
+
+.texto-link {
+    margin-top: 22px;
+
+    margin-bottom: 5px;
+
+    color: #cfcfcf;
+
+    font-size: 14px;
+}
+
+
+.link {
+    color: #d49aff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+
+.link:hover {
+    text-decoration: underline;
+}
+
+
+.voltar {
+    display: block;
+
+    margin-top: 20px;
+
+    color: #aaa;
+
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+
+.voltar:hover {
+    color: white;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .caixa-inicial,
+    .caixa-formulario {
+        width: 100%;
+
+        padding: 30px 25px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+}
+
+css
+/* =====================================================
+   SISTEMA INTERNO
+===================================================== */
+
+.sistema {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07000f,
+            #150025,
+            #28004d
+        );
+
+    color: white;
+}
+
+
+/* =====================================================
+   TOPO
+===================================================== */
+
+.topo {
+    width: 100%;
+
+    padding: 25px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+
+    background: rgba(0,0,0,0.25);
+}
+
+
+.topo h1 {
+    margin: 0;
+
+    font-size: 25px;
+}
+
+
+.topo p {
+    margin-top: 5px;
+
+    color: #c9c9c9;
+}
+
+
+.botao-voltar,
+.botao-sair {
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    color: white;
+
+    font-weight: bold;
+
+    background: #7200ff;
+
+    transition: 0.3s;
+}
+
+
+.botao-voltar:hover,
+.botao-sair:hover {
+    background: #a900ff;
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   CONTEÚDO
+===================================================== */
+
+.conteudo {
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 45px 0;
+}
+
+
+.cabecalho-pagina,
+.titulo-aluno {
+    margin-bottom: 30px;
+}
+
+
+.cabecalho-pagina h2,
+.titulo-aluno h2 {
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+
+.cabecalho-pagina p,
+.titulo-aluno p {
+    color: #cfcfcf;
+}
+
+
+/* =====================================================
+   TABELAS
+===================================================== */
+
+.tabela-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: rgba(255,255,255,0.06);
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.tabela-container table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 650px;
+}
+
+
+.tabela-container th {
+    padding: 18px;
+
+    background: #7200ff;
+
+    text-align: left;
+}
+
+
+.tabela-container td {
+    padding: 17px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+
+    color: #eeeeee;
+}
+
+
+.linha-aluno {
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+.linha-aluno:hover {
+    background: rgba(114,0,255,0.25);
+
+    transform: scale(1.005);
+}
+
+
+.nome-aluno {
+    color: #d69cff !important;
+
+    font-weight: bold;
+}
+
+
+.sem-alunos {
+    text-align: center;
+
+    padding: 35px !important;
+
+    color: #aaa !important;
+}
+
+
+/* =====================================================
+   PERFIL DO ALUNO
+===================================================== */
+
+.perfil-aluno {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.avatar {
+    width: 70px;
+
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #7200ff,
+        #a900ff
+    );
+
+    font-size: 28px;
+
+    font-weight: bold;
+}
+
+
+.perfil-aluno h2 {
+    margin-bottom: 7px;
+}
+
+
+.perfil-aluno p {
+    color: #cfcfcf;
+}
+
+
+/* =====================================================
+   OPÇÕES DO ALUNO
+===================================================== */
+
+.opcoes-aluno {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 20px;
+}
+
+
+.card-opcao {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    text-decoration: none;
+
+    color: white;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    transition: 0.3s;
+}
+
+
+.card-opcao:hover {
+    transform: translateY(-5px);
+
+    background: rgba(114,0,255,0.18);
+
+    border-color: #9e46ff;
+}
+
+
+.card-opcao.professor {
+    border-color: #7200ff;
+}
+
+
+.card-opcao strong {
+    font-size: 18px;
+}
+
+
+.card-opcao small {
+    color: #bbb;
+}
+
+
+.icone {
+    font-size: 30px;
+}
+
+
+/* =====================================================
+   AVISO
+===================================================== */
+
+.aviso,
+.informacao {
+    margin-top: 25px;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.06);
+
+    color: #ccc;
+}
+
+
+.aviso strong {
+    color: #d69cff;
+
+    display: block;
+
+    margin-bottom: 5px;
+}
+
+
+/* =====================================================
+   PRESENÇA
+===================================================== */
+
+.presenca-card {
+    padding: 50px;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.presenca-card h2 {
+    font-size: 65px;
+
+    color: #4dff88;
+
+    margin: 10px 0;
+}
+
+
+.presenca-card p {
+    color: #bbb;
+}
+
+
+.icone-presenca {
+    font-size: 35px;
+
+    color: #4dff88;
+}
+
+
+/* =====================================================
+   FORMULÁRIO DE EDIÇÃO
+===================================================== */
+
+.form-edicao {
+    padding: 30px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.form-edicao h3 {
+    margin-bottom: 20px;
+
+    margin-top: 10px;
+
+    color: #d69cff;
+}
+
+
+.grade-form {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+.form-edicao .campo {
+    margin-bottom: 20px;
+}
+
+
+.form-edicao .campo label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: white;
+
+    font-weight: bold;
+}
+
+
+.form-edicao input {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 15px;
+}
+
+
+.form-edicao input:focus {
+    box-shadow:
+        0 0 0 2px #a900ff;
+}
+
+
+/* =====================================================
+   PAINEL
+===================================================== */
+
+.boas-vindas {
+    padding: 30px;
+
+    margin-bottom: 30px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.boas-vindas h2 {
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+
+.boas-vindas p {
+    color: #ccc;
+}
+
+
+.tipo-usuario {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    background: #7200ff;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+.cards-painel {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 20px;
+}
+
+
+.card-painel {
+    padding: 25px;
+
+    border-radius: 16px;
+
+    text-decoration: none;
+
+    color: white;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    transition: 0.3s;
+}
+
+
+.card-painel:hover {
+    transform: translateY(-5px);
+
+    border-color: #a900ff;
+
+    background: rgba(114,0,255,0.15);
+}
+
+
+.card-painel h3 {
+    margin: 12px 0 8px;
+}
+
+
+.card-painel p {
+    color: #bbb;
+
+    line-height: 1.5;
+}
+
+
+.icone-card {
+    font-size: 32px;
+}
+
+
+.card-painel.destaque {
+    border-color: #7200ff;
+}
+
+
+/* =====================================================
+   DADOS DA CONTA
+===================================================== */
+
+.dados-conta {
+    margin-top: 30px;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.05);
+}
+
+
+.dados-conta h3 {
+    margin-bottom: 15px;
+}
+
+
+.dados-conta p {
+    margin: 8px 0;
+
+    color: #ccc;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .topo {
+        padding: 20px;
+
+        gap: 15px;
+    }
+
+
+    .topo h1 {
+        font-size: 20px;
+    }
+
+
+    .conteudo {
+        width: 92%;
+
+        padding: 30px 0;
+    }
+
+
+    .perfil-aluno {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .presenca-card {
+        padding: 35px 20px;
+    }
+
+
+    .presenca-card h2 {
+        font-size: 50px;
+    }
+
+
+    .form-edicao {
+        padding: 20px;
+    }
+
+}
+.campo select {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    background: white;
+    color: #222;
+    font-size: 15px;
+}
+
+.campo select:focus {
+    box-shadow: 0 0 0 2px #a900ff;
+}
